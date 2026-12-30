@@ -33,7 +33,7 @@ class PublicSiteTest extends TestCase
     {
         preg_match_all('#href="http://localhost(?::\d+)?(/[^"\#]*)?"#', $this->get('/')->getContent(), $matches);
 
-        $pages = array_filter(array_unique($matches[1]), fn ($path) => $path && ! preg_match('#^/(build|storage)/#', $path));
+        $pages = array_filter(array_unique($matches[1]), fn ($path) => $path && ! preg_match('#^/(build|media)/#', $path));
         $this->assertGreaterThan(10, count($pages));
 
         foreach ($pages as $path) {

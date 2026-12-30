@@ -16,7 +16,6 @@ Demo üye: `uye@hmc.local` / `Uye12345!`
 ```bash
 composer install
 npm install && npm run build
-php artisan storage:link
 php artisan migrate:fresh --seed   # veritabanını başlangıç içeriğiyle yeniden kurar
 ```
 
@@ -46,5 +45,6 @@ Testler bellekte SQLite kullanır; gerçek veritabanına dokunmaz.
 Yeni bir panel modülü eklemek için `app/Admin/Resources` altında bir `Resource` sınıfı yazıp
 `ResourceRegistry::RESOURCES` listesine eklemek yeterlidir; route veya controller gerekmez.
 
-Görseller `storage/app/public/uploads` klasörüne kaydedilir. Yalnızca JPG, PNG, WEBP ve GIF kabul edilir;
+Varsayılan görseller `public/media/defaults`, panelden yüklenenler `public/media/uploads` klasöründedir
+(symlink / `storage:link` gerekmez). Canlıya alırken `public/media/uploads` klasörünü silmeyin veya üzerine yazmayın. Yalnızca JPG, PNG, WEBP ve GIF kabul edilir;
 SVG dosyaları (uzantısı değiştirilmiş olsa bile) reddedilir.
