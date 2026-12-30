@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@source '../views';
+
+@theme {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #e6f8fa;
+    --color-brand-100: #c9f0f3;
+    --color-brand-300: #7fe0e6;
+    --color-brand-400: #45d3db;
+    --color-brand-500: #2cc6cf;
+    --color-brand-600: #1aa9b2;
+    --color-brand-700: #13858c;
+
+    --color-deep: #1d5a5d;
+    --color-deep-dark: #164649;
+    --color-navy: #15284a;
+    --color-ink: #26334d;
+    --color-mist: #f2f5f6;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; }
+    :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-6xl px-5 lg:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-2.5 text-[15px] font-semibold transition duration-200; }
+@utility btn-primary { @apply btn bg-brand-500 text-white shadow-sm shadow-brand-500/30 hover:bg-brand-600; }
+@utility btn-outline { @apply btn border-2 border-navy bg-white text-navy hover:bg-navy hover:text-white; }
+@utility btn-light { @apply btn bg-white text-navy shadow-md shadow-black/10 hover:bg-brand-50; }
+@utility btn-ghost-light { @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-deep; }
+@utility bar { @apply block h-1 w-12 rounded-full bg-brand-500; }
+@utility section-title { @apply text-[25px] leading-tight font-bold text-navy sm:text-[32px]; }
+@utility card { @apply rounded-xl border border-slate-200/80 bg-white shadow-sm; }
+@utility field-label { @apply mb-1.5 block text-sm font-medium text-navy; }
+@utility field-input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-ink transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none; }
+@utility field-error { @apply mt-1 text-sm text-red-600; }
+
+@layer components {
+    .prose-hmc { @apply text-[16px] leading-relaxed text-ink; }
+    .prose-hmc h2 { @apply mt-9 mb-3 text-2xl font-bold text-navy first:mt-0; }
+    .prose-hmc h3 { @apply mt-6 mb-2 text-xl font-semibold text-navy; }
+    .prose-hmc p { @apply my-4; }
+    .prose-hmc ul { @apply my-4 space-y-2; }
+    .prose-hmc li { @apply relative pl-6 before:absolute before:top-[0.6em] before:left-0 before:size-2 before:rounded-full before:bg-brand-500; }
+    .prose-hmc strong { @apply font-semibold text-navy; }
+    .prose-hmc a { @apply font-medium text-brand-700 underline underline-offset-2; }
+}
